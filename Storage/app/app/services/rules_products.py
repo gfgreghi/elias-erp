@@ -23,4 +23,3 @@ def validate_product_create(product: ProductEntry):
             detail='Quantity cannot be equal or less than zero.',
             status_code=HTTPStatus.BAD_REQUEST,
         )
-

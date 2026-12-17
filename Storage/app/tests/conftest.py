@@ -23,6 +23,22 @@ def client(session):
 
 
 @pytest.fixture
+def post_product(client, mock_db_time):
+    with mock_db_time(model=Product) as time:
+        response = client.post(
+            '/storage/1/products',
+            json={
+                'name': 'potato',
+                'description': 'this is just a potato',
+                'sku': 'POT-001-BR',
+                'barcode': '123123123',
+                'quantity': 10,
+            },
+        )
+        return response, time
+
+
+@pytest.fixture
 def session():
     engine = create_engine(
         'sqlite:///:memory:',
@@ -60,7 +76,7 @@ def mock_db_time():
 
 
 @pytest.fixture
-def product(session):
+def product_commit(session):
     product = Product(name='Batata', quantity=10)
     session.add(product)
     session.commit()

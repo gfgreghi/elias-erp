@@ -22,7 +22,7 @@ def test_post_product_with_name_and_quantity_return_product_data(
         assert response.status_code == HTTPStatus.CREATED
         assert response.json() == {
             'id': 1,
-            'name': 'batata',
+            'name': 'potato',
             'description': None,
             'sku': None,
             'barcode': None,
@@ -30,6 +30,28 @@ def test_post_product_with_name_and_quantity_return_product_data(
             'created_at': time.isoformat(),
             'updated_at': time.isoformat(),
         }
+
+
+@pytest.mark.integration
+@pytest.mark.get_product
+@pytest.mark.xfail(reason='This Endpoint have not been implemented yet')
+def test_get_product_by_id(post_product, client):
+    created_product, time = post_product
+    created_product = created_product.json()
+    response = client.get(
+        '/storage/1/products/1',
+    )
+    assert response.status_code == HTTPStatus.OK
+    assert response.json() == {
+        'id': created_product['id'],
+        'name': 'potato',
+        'description': 'this is just a potato',
+        'sku': 'POT-001-BR',
+        'barcode': '123123123',
+        'quantity': 10,
+        'created_at': time.isoformat(),
+        'updated_at': time.isoformat(),
+    }
 
 
 @pytest.mark.integration
